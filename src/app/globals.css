@@ -1,26 +1,99 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* black theme: page, cards and the light "ink" used for primary actions */
+  --color-canvas: #050506;
+  --color-surface: #111114;
+  --color-ink: #f4f4f5;
+  --color-on-ink: #0a0a0b;
+
+  /* slate is inverted so text-slate-900 is light text and bg-slate-100 a dark fill */
+  --color-slate-50: #17171b;
+  --color-slate-100: #1d1d22;
+  --color-slate-200: #2a2a31;
+  --color-slate-300: #3b3b44;
+  --color-slate-400: #6e6e7a;
+  --color-slate-500: #9a9aa6;
+  --color-slate-600: #b6b6c0;
+  --color-slate-700: #cfcfd6;
+  --color-slate-800: #e4e4e9;
+  --color-slate-900: #f4f4f5;
+  --color-slate-950: #fafafa;
+
+  /* "Търся" orange and "Продавам" green: tints are dark, text shades are bright */
+  --color-want-50: #1f1208;
+  --color-want-100: #2d190a;
+  --color-want-200: #4a280f;
+  --color-want-500: #f97316;
+  --color-want-600: #ea580c;
+  --color-want-700: #fb923c;
+  --color-sell-50: #07201a;
+  --color-sell-100: #0a2e24;
+  --color-sell-200: #114a39;
+  --color-sell-500: #10b981;
+  --color-sell-600: #059669;
+  --color-sell-700: #34d399;
+
+  --color-amber-50: #231a07;
+  --color-amber-200: #4d3a0c;
+  --color-amber-700: #fbbf24;
+  --color-amber-800: #fcd34d;
+  --color-red-50: #2a0e0e;
+  --color-red-700: #f87171;
+  --color-sky-600: #38bdf8;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-tap-highlight-color: transparent;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-canvas text-slate-900 antialiased;
+}
+
+/* form controls */
+@utility input {
+  @apply w-full rounded-lg border border-slate-300 bg-surface px-3 py-2.5 text-[15px] text-slate-900 placeholder:text-slate-400 shadow-sm outline-none transition focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 disabled:bg-slate-100 disabled:text-slate-400;
+}
+select.input {
+  appearance: none;
+  background-repeat: no-repeat;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 0.65rem center;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-slate-700;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-[15px] font-semibold transition active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+}
+@utility btn-primary {
+  @apply btn bg-ink text-on-ink hover:bg-slate-800;
+}
+@utility btn-want {
+  @apply btn bg-want-600 text-white hover:bg-want-500;
+}
+@utility btn-sell {
+  @apply btn bg-sell-600 text-white hover:bg-sell-500;
+}
+@utility btn-ghost {
+  @apply btn border border-slate-300 bg-surface text-slate-800 hover:bg-slate-100;
+}
+@utility card {
+  @apply rounded-2xl border border-slate-200 bg-surface shadow-sm shadow-black/40;
+}
+@utility chip {
+  @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-medium;
+}
+
+/* hide scrollbars on horizontal scrollers */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }

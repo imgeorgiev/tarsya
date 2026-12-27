@@ -39,3 +39,7 @@ Uploaded photos are stored in `data/uploads/`. Requires Node 22.13+ (uses `node:
 npm test              # unit tests + search-quality tests on the demo data
 npm run typecheck && npm run lint
 ```
+
+## For developers and agents
+
+See [HANDOFF.md](HANDOFF.md) for the architecture, file map and gotchas.
